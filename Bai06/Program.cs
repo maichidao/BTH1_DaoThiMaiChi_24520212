@@ -59,10 +59,27 @@ namespace Bai06
 
         static void Main(string[] args)
         {
-            Console.Write("Nhap so dong: ");
-            int n = Convert.ToInt32(Console.ReadLine());
-            Console.Write("Nhap so cot: ");
-            int m = Convert.ToInt32(Console.ReadLine());
+            int n;
+            while (true)
+            {
+                Console.Write("Nhap so dong (n > 0): ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out n) && n > 0)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
+
+            int m;
+            while (true)
+            {
+                Console.Write("Nhap so cot (m >= 0): ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out m) && m > 0)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
 
             int[,] matrix = new int[n, m];
             Random rand = new Random(); 
@@ -111,8 +128,17 @@ namespace Bai06
             Console.WriteLine();
 
             //Xóa dòng thứ k trong ma trận
-            Console.Write("Dong muon xoa la: ");
-            int k = Convert.ToInt32(Console.ReadLine());
+            int k;
+            while (true)
+            {
+                Console.Write("Nhap dong muon xoa: ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out k) && k >= 0)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
+
             if (k > n || k <= 0)
                 Console.WriteLine("Dong thu {0} khong ton tai", k);
             else

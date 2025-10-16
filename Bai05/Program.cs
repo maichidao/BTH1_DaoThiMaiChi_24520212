@@ -18,20 +18,45 @@
         {
             int[] daysInMonth = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
-            Console.Write("Nhap ngay: ");
-            int date = Convert.ToInt32(Console.ReadLine());
+            int date;
+            while (true)
+            {
+                Console.Write("Nhap ngay: ");
+                string input = Console.ReadLine();
 
-            Console.Write("Nhap thang: ");
-            int month = Convert.ToInt32(Console.ReadLine());
+                if (int.TryParse(input, out date))
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
 
-            Console.Write("Nhap nam: ");
-            int year = Convert.ToInt32(Console.ReadLine());
+            int month;
+            while (true)
+            {
+                Console.Write("Nhap thang: ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out month))
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
+
+            int year;
+            while (true)
+            {
+                Console.Write("Nhap nam: ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out year))
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
 
             if (year % 4 == 0 && year % 100 != 0 || year % 400 == 0)
                 daysInMonth[1] = 29;
 
             bool check = true;
-            if (month > 12 || month < 1) check = false;
+            if (year < 1) check = false;
+            else if (month > 12 || month < 1) check = false;
             else if (date < 1 || date > daysInMonth[month - 1]) check = false;
 
             if (!check) Console.WriteLine("Ngay khong hop le");

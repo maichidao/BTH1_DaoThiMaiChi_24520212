@@ -20,7 +20,16 @@ namespace Bai02
 
         static void Main(string[] args)
         {
-            int n = Convert.ToInt16(Console.ReadLine());
+            int n;
+            while (true)
+            {
+                Console.Write("Nhap n (n > 0): ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out n) && n > 0)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
 
             //Tính tổng số nguyên tố nhỏ hơn n
             int sum = 0;

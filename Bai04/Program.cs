@@ -6,11 +6,27 @@
         {
             int[] daysInMonth = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
-            Console.Write("Nhap thang: ");
-            int month = Convert.ToInt32(Console.ReadLine());
+            int month;
+            while (true)
+            {
+                Console.Write("Nhap thang: ");
+                string input = Console.ReadLine();
 
-            Console.Write("Nhap nam: ");
-            int year = Convert.ToInt32(Console.ReadLine());
+                if (int.TryParse(input, out month) && month > 0 && month < 13)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
+
+            int year;
+            while (true)
+            {
+                Console.Write("Nhap nam: ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out year) && year > 0)
+                    break;
+                Console.Write("Dau vao khong lop le. ");
+            }
 
             if (year % 4 == 0 && year % 100 != 0 || year % 400 == 0)
             {
